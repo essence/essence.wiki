@@ -17,8 +17,8 @@ $Essence = Essence\Essence::instance( );
 # Configuration
 
 Providers configuration is now centralized in one point.
-By default, this configuration will be loaded from the lib/providers.php file.
-It can also be passed directly when building Essence:
+
+By default, this configuration will be loaded from the `lib/providers.php` file, but you can also set it directly when building Essence:
 
 ```php
 $providers = array( );
@@ -35,7 +35,8 @@ $Essence = Essence\Essence::instance( array(
 # Customization
 
 The `Registry` class has been removed in favor of true dependency injection.
-You should now use a dependency injection container to customize Essence:
+
+You should now pass dependency injection settings when building Essence to customize its behavior:
 
 ```php
 // 1.x.x
