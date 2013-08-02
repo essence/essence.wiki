@@ -1,6 +1,6 @@
 # Namespacing
 
-The base namespace of the library has changed from `fg\Essence` to `_Essence_`.
+The base namespace of the library has changed from `fg\Essence` to `Essence`.
 
 # Instanciation
 
