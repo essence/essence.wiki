@@ -12,7 +12,7 @@ $Essence = new Essence\Essence( );
 
 # Configuration
 
-Providers configuration was moved to the `config` folder.
+Providers configuration now lies into the `config` folder.
 
 By default, this configuration will be loaded from the `config/providers.json` file, but you can also set it directly when instanciating Essence:
 
