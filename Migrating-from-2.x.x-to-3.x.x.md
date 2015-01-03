@@ -62,3 +62,24 @@ $Essence = new Essence\Essence([
 	'providers' => $providers
 ]);
 ```
+
+# API changes
+
+Some methods of the `Essence` class were renamed:
+
+```
+// 2.x.x
+$Essence->extract($source); // crawls extractable URLs from an URL or an HTML source
+$Essence->embed($url); // extracts information about an URL
+$Essence->embedAll($urls); // extracts information about many URLs
+
+// 3.x.x
+$Essence->crawl($html); // crawls extractable URLs from an HTML source
+$Essence->crawlUrl($url); // crawls extractable URLs from an URL
+$Essence->extract($url); // extracts information about an URL
+$Essence->extractAll($urls); // extracts information about many URLs
+```
+
+Basically, `extract()` becomes `crawl()` and `crawlUrl()`, `embed()` becomes `extract()`, and `embedAll()` becomes `extractAll()`.
+
+I'm aware that it could be confusing for existing users, but it should be more meaningful for the new ones.
