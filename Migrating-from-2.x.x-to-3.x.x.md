@@ -67,7 +67,7 @@ $Essence = new Essence\Essence([
 
 Some methods of the `Essence` class were renamed:
 
-```
+```php
 // 2.x.x
 $Essence->extract($source); // crawls extractable URLs from an URL or an HTML source
 $Essence->embed($url); // extracts information about an URL
@@ -80,6 +80,6 @@ $Essence->extract($url); // extracts information about an URL
 $Essence->extractAll($urls); // extracts information about many URLs
 ```
 
-Basically, `extract()` becomes `crawl()` and `crawlUrl()`, `embed()` becomes `extract()`, and `embedAll()` becomes `extractAll()`.
+Basically, `extract()` becomes `crawl()/crawlUrl()`, and `embed()/embedAll()` become `extract()/extractAll()`.
 
 I'm aware that it could be confusing for existing users, but it should be more meaningful for the new ones.
