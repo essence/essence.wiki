@@ -45,21 +45,37 @@ $Essence = new Essence\Essence();
 
 # Configuration
 
-Providers configuration now lies into the `config` folder.
+Providers configuration now lies into the [DI container](https://github.com/essence/essence/blob/master/lib/Essence/Di/Container/Standard.php).
 
-By default, this configuration will be loaded from the `config/providers.json` file, but you can also set it directly when instanciating Essence:
+This configuration is now separated in two components: some factories that handle the creation of the different providers, and filters that associate URL patterns to the providers.
+
+This allows for a better separation of concern:
 
 ```php
-$providers = [];
-
 // 2.x.x
 $Essence = Essence\Essence::instance([
-	'providers' => $providers
+	'providers' => [
+		'SoundCloud' => [
+			'class' => 'OEmbed',
+			'filter' => '#soundcloud\.com/[a-zA-Z0-9-_]+/[a-zA-Z0-9-]+#i',
+			'endpoint' => 'http://soundcloud.com/oembed?format=json&url=%s'
+		]
+	]
 ]);
 
 // 3.x.x
 $Essence = new Essence\Essence([
-	'providers' => $providers
+	// the factory
+	'SoundCloud' => Container::unique(function($C) {
+		return $C->get('OEmbed.Provider')->setEndpoint(
+			'http://soundcloud.com/oembed?format=json&url=:url'
+		);
+	}),
+
+	// the filter
+	'filters' => [
+		'SoundCloud' => '~soundcloud\.com/[a-zA-Z0-9-_]+/[a-zA-Z0-9-]+~i'
+	]
 ]);
 ```
 
