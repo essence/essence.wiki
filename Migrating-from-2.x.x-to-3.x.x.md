@@ -67,7 +67,7 @@ $Essence = Essence\Essence::instance([
 $Essence = new Essence\Essence([
 	// the factory
 	'SoundCloud' => Container::unique(function($C) {
-		return $C->get('OEmbed.Provider')->setEndpoint(
+		return $C->get('OEmbedProvider')->setEndpoint(
 			'http://soundcloud.com/oembed?format=json&url=:url'
 		);
 	}),
