@@ -25,7 +25,7 @@ $Media = $Essence->embed($url);
 $Cache = new Doctrine\Common\Cache\ArrayCache();
 
 if (!$Cache->contains($url)) {
-	$Cache->save($url, $this->Essence->embed($url));
+	$Cache->save($url, $Essence->extract($url));
 }
 
 $Media = $Cache->fetch($url);
